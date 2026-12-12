@@ -12,7 +12,7 @@ import {
   APPS_SCRIPT_TEMPLATE
 } from './cloud.js';
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.0.1';
 const STORAGE_KEY = 'sonntags_kiosk_state_v1';
 const THEME_KEY = 'sonntags_kiosk_theme';
 
@@ -226,7 +226,7 @@ function switchView(viewName) {
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem(THEME_KEY, theme);
-  document.getElementById('meta-theme-color')?.setAttribute('content', theme === 'light' ? '#f7f4ec' : '#0e1116');
+  document.getElementById('meta-theme-color')?.setAttribute('content', theme === 'light' ? '#f2f6f3' : '#070d0b');
   updateMapTilesForTheme();
 }
 

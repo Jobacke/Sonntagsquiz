@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Mein Sonntags-Kiosk · Werbefreies Rätsel-Pult</title>
   <meta name="description" content="Werbefreies Rätsel- & Kopf-Fit-Pult: Wo liegt das?-Karte, Wann war das?, Tages-Worträtsel & WhatsApp-Herausforderungs-Link." />
-  <meta name="theme-color" content="#0e1116" id="meta-theme-color" />
+  <meta name="theme-color" content="#070d0b" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sonntags-Kiosk" />
@@ -18,26 +18,28 @@
   <!-- Editorial & UI Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Leaflet for "Wo liegt das?" Map -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
-  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.1" />
   <script>
     try {
       const savedTheme = localStorage.getItem('sonntags_kiosk_theme') || 'dark';
       document.documentElement.dataset.theme = savedTheme;
-      document.getElementById('meta-theme-color')?.setAttribute('content', savedTheme === 'light' ? '#f7f4ec' : '#0e1116');
+      document.getElementById('meta-theme-color')?.setAttribute('content', savedTheme === 'light' ? '#f2f6f3' : '#070d0b');
     } catch (e) {}
   </script>
 </head>
 <body>
-  <!-- Ambient Background -->
+  <!-- Ambient Obsidian, Emerald & Gold Background Mesh (1:1 wie Freizeit-Board) -->
   <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb orb-gold"></div>
-    <div class="ambient-orb orb-emerald"></div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grid"></div>
   </div>
 
   <!-- Top Header (Clean 2-row iPhone-friendly layout) -->
@@ -48,8 +50,8 @@
           <img src="icons/icon.svg" alt="Mein Sonntags-Kiosk" class="brand-logo" />
           <div class="brand-text">
             <div class="brand-title-row">
-              <h1 class="brand-title">Mein Sonntags-Kiosk</h1>
-              <button type="button" class="version-badge" id="version-badge" title="Tippen zum Prüfen auf Updates">v1.0.0</button>
+              <h1 class="brand-title">Mein Sonntags<span class="brand-title-suffix">-Kiosk</span></h1>
+              <button type="button" class="version-badge" id="version-badge" title="Tippen zum Prüfen auf Updates">v1.0.1</button>
             </div>
             <div class="brand-meta" id="edition-subtitle">Sonntags-Ausgabe · Werbefrei</div>
           </div>
@@ -412,7 +414,7 @@
 
     <!-- Footer with visible Version -->
     <footer class="kiosk-footer">
-      <span>Mein Sonntags-Kiosk · <strong id="footer-version">v1.0.0</strong></span>
+      <span>Mein Sonntags-Kiosk · <strong id="footer-version">v1.0.1</strong></span>
       <span>·</span>
       <span>kiosk.vjbackhaus.de</span>
       <span>·</span>
@@ -525,6 +527,6 @@
   <!-- Global Toast -->
   <div class="global-toast" id="global-toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=1.0.0"></script>
+  <script type="module" src="js/app.js?v=1.0.1"></script>
 </body>
 </html>
