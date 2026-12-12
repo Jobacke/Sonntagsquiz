@@ -12,7 +12,7 @@ import {
   APPS_SCRIPT_TEMPLATE
 } from './cloud.js';
 
-const APP_VERSION = '1.0.1';
+const APP_VERSION = '1.0.2';
 const STORAGE_KEY = 'sonntags_kiosk_state_v1';
 const THEME_KEY = 'sonntags_kiosk_theme';
 
@@ -1034,7 +1034,7 @@ async function performCloudPull(manual = false) {
   renderLeaderboard();
 }
 
-/* ---------- Version & Update Check ---------- */
+/* ---------- Version & Update Check (1:1 wie Freizeit-Board) ---------- */
 async function checkForAppUpdate(manual = false) {
   try {
     const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -1043,24 +1043,32 @@ async function checkForAppUpdate(manual = false) {
     if (data.version && data.version !== APP_VERSION) {
       document.getElementById('update-version-label').textContent = `v${data.version}`;
       document.getElementById('update-banner').hidden = false;
+      if (manual) {
+        showToast(`🔄 Neue Version v${data.version} gefunden – wird geladen…`);
+        setTimeout(applyAppUpdate, 450);
+      }
     } else if (manual) {
-      showToast(`✅ Mein Sonntags-Kiosk v${APP_VERSION} ist aktuell.`);
+      showToast(`✅ Mein Sonntags-Kiosk v${APP_VERSION} ist aktuell!`);
     }
   } catch (e) {
-    if (manual) showToast('Offline – lokale Version aktiv.');
+    if (manual) showToast('Update-Prüfung gerade nicht möglich (Offline).');
   }
 }
 
 async function applyAppUpdate() {
-  if ('serviceWorker' in navigator) {
-    const regs = await navigator.serviceWorker.getRegistrations();
-    await Promise.all(regs.map((r) => r.unregister()));
-  }
-  if ('caches' in window) {
-    const keys = await caches.keys();
-    await Promise.all(keys.map((k) => caches.delete(k)));
-  }
-  window.location.reload();
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((k) => k.startsWith('sonntags-kiosk-') || k.startsWith('freizeit-dashboard-')).map((k) => caches.delete(k)));
+    }
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map((r) => r.update().catch(() => {})));
+    }
+  } catch {}
+  const u = new URL(window.location.href);
+  u.searchParams.set('_r', String(Date.now()));
+  window.location.replace(u.toString());
 }
 
 /* ==========================================================================
@@ -1272,14 +1280,24 @@ function bindEvents() {
     });
   });
 
-  // Version & Update checks
+  // Version & Update checks (Header-Badge, Footer-Version, Update-Link & Visibility)
   document.getElementById('version-badge').addEventListener('click', () => checkForAppUpdate(true));
+  document.getElementById('footer-version').addEventListener('click', () => checkForAppUpdate(true));
   document.getElementById('btn-footer-update').addEventListener('click', () => checkForAppUpdate(true));
   document.getElementById('update-banner').addEventListener('click', applyAppUpdate);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) checkForAppUpdate(false);
+  });
 }
 
 /* ---------- Init ---------- */
 function init() {
+  // Stay Same-Origin when launched inside Freizeit-Board (/kiosk/)
+  const boardLink = document.getElementById('board-back-link');
+  if (boardLink && window.location.pathname.includes('/kiosk')) {
+    boardLink.setAttribute('href', '../');
+  }
+
   bindEvents();
   renderHomeAndHeader();
   renderLeaderboard();

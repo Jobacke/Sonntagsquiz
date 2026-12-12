@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
-  <link rel="stylesheet" href="css/style.css?v=1.0.1" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.2" />
   <script>
     try {
       const savedTheme = localStorage.getItem('sonntags_kiosk_theme') || 'dark';
@@ -51,14 +51,14 @@
           <div class="brand-text">
             <div class="brand-title-row">
               <h1 class="brand-title">Mein Sonntags<span class="brand-title-suffix">-Kiosk</span></h1>
-              <button type="button" class="version-badge" id="version-badge" title="Tippen zum Prüfen auf Updates">v1.0.1</button>
+              <button type="button" class="version-badge" id="version-badge" title="Tippen zum Prüfen &amp; Laden neuer Versionen">v1.0.2</button>
             </div>
             <div class="brand-meta" id="edition-subtitle">Sonntags-Ausgabe · Werbefrei</div>
           </div>
         </div>
 
         <div class="header-quick-icons">
-          <a href="https://freizeit.vjbackhaus.de/" class="icon-pill board-link" title="Zurück zum Freizeit-Board" aria-label="Freizeit-Board">
+          <a href="https://freizeit.vjbackhaus.de/" class="icon-pill board-link" id="board-back-link" title="Zurück zum Freizeit-Board" aria-label="Freizeit-Board">
             <span aria-hidden="true">🧭</span>
             <span class="hide-xs">Board</span>
           </a>
@@ -414,7 +414,7 @@
 
     <!-- Footer with visible Version -->
     <footer class="kiosk-footer">
-      <span>Mein Sonntags-Kiosk · <strong id="footer-version">v1.0.1</strong></span>
+      <span>Mein Sonntags-Kiosk · <strong id="footer-version" style="cursor:pointer" title="Tippen zum Prüfen &amp; Laden neuer Versionen">v1.0.2</strong></span>
       <span>·</span>
       <span>kiosk.vjbackhaus.de</span>
       <span>·</span>
@@ -527,6 +527,6 @@
   <!-- Global Toast -->
   <div class="global-toast" id="global-toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=1.0.1"></script>
+  <script type="module" src="js/app.js?v=1.0.2"></script>
 </body>
 </html>
